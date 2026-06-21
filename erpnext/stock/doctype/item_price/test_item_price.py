@@ -13,7 +13,7 @@ from erpnext.stock.get_item_details import get_price_list_rate_for, process_args
 class TestItemPrice(FrappeTestCase):
 	def setUp(self):
 		super().setUp()
-		frappe.db.sql("delete from `tabItem Price`")
+		# frappe.db.sql("delete from `tabItem Price`")
 		make_test_records_for_doctype("Item Price", force=True)
 
 	def test_template_item_price(self):

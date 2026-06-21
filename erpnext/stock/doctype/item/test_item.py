@@ -90,8 +90,8 @@ class TestItem(FrappeTestCase):
 
 	def test_get_item_details(self):
 		# delete modified item price record and make as per test_records
-		frappe.db.sql("""delete from `tabItem Price`""")
-		frappe.db.sql("""delete from `tabBin`""")
+		# frappe.db.sql("""delete from `tabItem Price`""")
+		# frappe.db.sql("""delete from `tabBin`""")
 
 		to_check = {
 			"item_code": "_Test Item",

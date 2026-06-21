@@ -573,7 +573,18 @@ def apply_pricing_rule_on_transaction(doc):
 		pricing_rules = filter_pricing_rule_based_on_condition(pricing_rules, doc)
 
 		if not pricing_rules:
-			remove_free_item(doc)
+			# Fix: Only remove free items if there are Transaction-level Product discount rules
+			# This prevents removal of Item-level free items when Transaction-level rules don't match
+			has_transaction_product_rules = frappe.db.exists(
+				"Pricing Rule",
+				{
+					"apply_on": "Transaction",
+					"price_or_product_discount": "Product",
+					"disable": 0
+				}
+			)
+			if has_transaction_product_rules:
+				remove_free_item(doc)
 
 		for d in pricing_rules:
 			if d.price_or_product_discount == "Price":
